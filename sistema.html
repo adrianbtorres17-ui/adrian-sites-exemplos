@@ -1,15 +1,26 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lume Nails — Sistema de Agenda</title>
-<style>body{font-family:system-ui,sans-serif;background:#fff7f9;color:#3f2430;margin:0}header{background:#3f2430;color:#fff;padding:18px}header b{font-size:20px}main{padding:16px;max-width:900px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.card{background:#fff;border:1px solid #f3d7e0;border-radius:16px;padding:16px}.num{font-size:28px;font-weight:800;color:#c2437b}h2{margin:22px 0 10px}.row{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #f3d7e0;border-radius:14px;padding:12px;margin:8px 0}.row div{flex:1}small{color:#8a6472;display:block}a.btn{background:#22c55e;color:#052e16;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:10px;white-space:nowrap}.tag{background:#ffe4ee;color:#9d2c5c;padding:4px 8px;border-radius:999px;font-size:12px;font-weight:700}</style></head>
-<body><header><b>Lume Nails</b><div>Sistema de agenda e retorno de clientes</div></header><main>
-<div class="grid"><div class="card"><div class="num">6</div>Agendamentos hoje</div><div class="card"><div class="num">4</div>Manutenções vencendo</div><div class="card"><div class="num">2</div>Horários livres na semana</div><div class="card"><div class="num">R$ 480</div>Retorno previsto</div></div>
-<h2>Clientes para chamar hoje</h2>
-<div class="row"><div><strong>Ana Paula</strong><small>Manutenção vence amanhã • Alongamento em gel</small></div><span class="tag">Retorno</span><a class="btn" href="https://wa.me/5541995681137">Chamar no WhatsApp</a></div>
-<div class="row"><div><strong>Juliana Costa</strong><small>Não volta há 24 dias • Fibra de vidro</small></div><span class="tag">Reativar</span><a class="btn" href="https://wa.me/5541995681137">Chamar no WhatsApp</a></div>
-<div class="row"><div><strong>Mariana Silva</strong><small>Agendada hoje às 15h • Confirmar presença</small></div><span class="tag">Confirmar</span><a class="btn" href="https://wa.me/5541995681137">Confirmar</a></div>
-<h2>Agenda de hoje</h2>
-<div class="row"><div><strong>09h — Fernanda</strong><small>Alongamento em gel</small></div><span class="tag">Confirmada</span></div>
-<div class="row"><div><strong>11h — Beatriz</strong><small>Manutenção</small></div><span class="tag">Confirmada</span></div>
-<div class="row"><div><strong>15h — Mariana</strong><small>Esmaltação em gel</small></div><span class="tag">Aguardando</span></div>
-<div class="row"><div><strong>17h — Horário livre</strong><small>Oferecer para cliente de retorno</small></div><span class="tag">Livre</span></div>
-<p><small>Exemplo demonstrativo, sem números reais. Nome e clientes são trocados pelos da nail designer.</small></p>
-</main></body></html>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sistema de agenda e retorno</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fff8f3;color:#2b2118}main{max-width:560px;margin:auto;padding:20px}h1{font-family:Georgia,serif;margin:6px 0}.card{background:#fff;border:1px solid #ead9c8;border-radius:18px;padding:16px;margin:14px 0}input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #d8c3ae;border-radius:12px;font-size:16px}button,.btn{display:block;width:100%;text-align:center;background:#25d366;color:#062b16;font-weight:bold;padding:13px;border:0;border-radius:14px;text-decoration:none;margin-top:10px;font-size:16px}.add{background:#2b2118;color:#fff}.row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #f0e2d3}.row:last-child{border:0}.tag{background:#f6e3d3;padding:3px 9px;border-radius:99px;font-size:12px;white-space:nowrap}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.num{font-size:28px;font-weight:bold}small{color:#7a675a}
+</style></head><body><main>
+<small>SISTEMA DE AGENDA E RETORNO</small><h1>Clientes e manutenção</h1>
+<p>Adicione a cliente e o dia que ela fez a unha. O sistema calcula o vencimento e prepara a mensagem.</p>
+<div class="grid"><div class="card"><div class="num" id="total">0</div>clientes</div><div class="card"><div class="num" id="vencendo">0</div>vencendo em até 3 dias</div></div>
+<div class="card"><strong>Adicionar cliente</strong>
+<input id="nome" placeholder="Nome da cliente">
+<input id="fone" placeholder="WhatsApp com DDD, ex.: 41999999999" inputmode="tel">
+<label><small>Dia que fez a unha</small><input id="data" type="date"></label>
+<label><small>Manutenção em quantos dias?</small><select id="prazo"><option>15</option><option selected>21</option><option>30</option></select></label>
+<button class="add" onclick="adicionar()">Adicionar cliente</button></div>
+<div class="card"><strong>Lista por vencimento</strong><div id="lista"></div></div>
+<small>Exemplo demonstrativo. As clientes ficam salvas neste aparelho.</small>
+</main><script>
+let clientes=JSON.parse(localStorage.getItem('clientesNails')||'[]');
+function salvar(){localStorage.setItem('clientesNails',JSON.stringify(clientes))}
+function dias(c){let v=new Date(c.data+'T12:00');v.setDate(v.getDate()+Number(c.prazo));let h=new Date();h.setHours(12,0,0,0);return Math.round((v-h)/86400000)}
+function adicionar(){let n=nome.value.trim(),f=fone.value.replace(/\D/g,''),d=data.value;if(!n||!f||!d){alert('Preencha nome, WhatsApp e dia.');return}clientes.push({nome:n,fone:f,data:d,prazo:prazo.value});salvar();nome.value=fone.value=data.value='';render()}
+function remover(i){clientes.splice(i,1);salvar();render()}
+function render(){clientes.sort((a,b)=>dias(a)-dias(b));total.textContent=clientes.length;vencendo.textContent=clientes.filter(c=>dias(c)<=3).length;
+lista.innerHTML=clientes.length?clientes.map((c,i)=>{let d=dias(c),t=d<0?'venceu há '+(-d)+' dias':d===0?'vence hoje':d===1?'vence amanhã':'vence em '+d+' dias';
+let msg=encodeURIComponent('Oi, '+c.nome+', tudo bem? Sua manutenção está chegando no prazo. Quer agendar seu horário?');
+return '<div class="row"><span><strong>'+c.nome+'</strong><br><small>'+t+'</small></span><span class="tag">'+t+'</span></div><a class="btn" href="https://wa.me/55'+c.fone+'?text='+msg+'">Enviar mensagem</a><button onclick="remover('+i+')" style="background:#f6e3d3;color:#2b2118">Remover</button>'}).join(''):'<p>Nenhuma cliente ainda. Adicione a primeira acima.</p>'}
+render();
+</script></body></html>
