@@ -22,7 +22,7 @@ function adicionar(){let n=nome.value.trim(),f=fone.value.replace(/\D/g,''),d=da
 function remover(i){clientes.splice(i,1);salvar();render()}
 function render(){clientes.sort((a,b)=>dias(a)-dias(b));total.textContent=clientes.length;vencendo.textContent=clientes.filter(c=>dias(c)<=3).length;
 lista.innerHTML=clientes.length?clientes.map((c,i)=>{let d=dias(c),t=d<0?'venceu há '+(-d)+' dias':d===0?'vence hoje':d===1?'vence amanhã':'vence em '+d+' dias';
-let msg=encodeURIComponent('Oi, '+c.nome+', tudo bem? Passando para lembrar que sua manutenção está chegando no prazo. Quer que eu reserve um horário para você?');
-return '<div class="row"><span><strong>'+c.nome+'</strong><br><small>'+t+'</small></span><span class="tag">'+t+'</span></div><a class="btn" href="https://wa.me/55'+c.fone+'?text='+msg+'">Enviar mensagem</a><button onclick="remover('+i+')" style="background:#f6e3d3;color:#2b2118">Remover</button>'}).join(''):'<p>Nenhuma cliente ainda. Adicione a primeira acima.</p>'}
+let msg=encodeURIComponent('Oi, Adrian, tudo bem? Vi o sistema e quero saber como funciona para mim.');
+return '<div class="row"><span><strong>'+c.nome+'</strong><br><small>'+t+'</small></span><span class="tag">'+t+'</span></div><a class="btn" href="https://wa.me/5541995681137?text='+msg+'">Enviar mensagem</a><button onclick="remover('+i+')" style="background:#f6e3d3;color:#2b2118">Remover</button>'}).join(''):'<p>Nenhuma cliente ainda. Adicione a primeira acima.</p>'}
 render();
 </script></body></html>
