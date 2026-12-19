@@ -13,8 +13,10 @@
 <div class="card"><strong>Clientes por ordem de vencimento</strong><p><small>Cada cliente com os dias que faltam e a mensagem pronta para enviar.</small></p><div id="lista"></div></div>
 <small>Exemplo demonstrativo. As clientes ficam salvas neste aparelho.</small>
 </main><script>
-let clientes=JSON.parse(localStorage.getItem('clientesNails')||'[]');
 function salvar(){localStorage.setItem('clientesNails',JSON.stringify(clientes))}
+let clientes=JSON.parse(localStorage.getItem('clientesNails')||'null');
+if(!clientes){clientes=[{nome:'Ana Paula',fone:'41999990001',data:'2026-11-29',prazo:21},{nome:'Juliana Costa',fone:'41999990002',data:'2026-11-25',prazo:21},{nome:'Mariana Silva',fone:'41999990003',data:'2026-12-01',prazo:21},{nome:'Camila R.',fone:'41999990004',data:'2026-12-14',prazo:21}];salvar()}
+function salvar0(){localStorage.setItem('clientesNails',JSON.stringify(clientes))}
 function dias(c){let v=new Date(c.data+'T12:00');v.setDate(v.getDate()+Number(c.prazo));let h=new Date();h.setHours(12,0,0,0);return Math.round((v-h)/86400000)}
 function adicionar(){let n=nome.value.trim(),f=fone.value.replace(/\D/g,''),d=data.value;if(!n||!f||!d){alert('Preencha nome, WhatsApp e dia.');return}clientes.push({nome:n,fone:f,data:d,prazo:prazo.value});salvar();nome.value=fone.value=data.value='';render()}
 function remover(i){clientes.splice(i,1);salvar();render()}
