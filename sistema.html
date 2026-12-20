@@ -1,29 +1,177 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sistema de retorno de clientes</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#f6f1e7;color:#171717}main{max-width:1100px;margin:auto;padding:18px}.shell{background:#fffdf8;border:1px solid #e8ddcb;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:210px 1fr;min-height:720px}.side{background:#111;color:#fff;padding:24px}.logo{font-size:28px;font-weight:800;margin-bottom:34px}.nav{color:#cfcfcf;line-height:2.6}.nav b{color:#fff}.content{padding:26px}h1{font-size:34px;margin:4px 0}.sub{color:#777}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.card{border-radius:22px;padding:18px;min-height:130px}.y{background:#f7df6b}.p{background:#f6c6dd}.g{background:#b9d99a}.b{background:#bcd7f5}.num{font-size:34px;font-weight:800}.panel{background:#fff;border:1px solid #eee0cb;border-radius:22px;padding:18px;margin:14px 0}input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:14px;font-size:16px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}button,.btn{display:block;width:100%;text-align:center;background:#111;color:#fff;font-weight:700;padding:13px;border:0;border-radius:99px;text-decoration:none;margin-top:10px}.btn{background:#25d366;color:#062b16}.row{display:flex;justify-content:space-between;gap:10px;padding:13px;border-radius:16px;margin:8px 0;background:#fdf3f7}.tag{background:#111;color:#fff;padding:4px 10px;border-radius:99px;font-size:12px;white-space:nowrap}small{color:#777}@media(max-width:760px){.shell{grid-template-columns:1fr}.side{display:none}.cards{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retorna — Sistema de retorno de clientes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#f6f1e7;color:#171717}
+button{cursor:pointer}input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #e3d5bd;border-radius:14px;font-size:16px;background:#fff;font-family:inherit}
+label{font-size:13px;color:#6b6257;font-weight:600}small{color:#7a7267}
+.login{position:fixed;inset:0;background:radial-gradient(circle at 20% 10%,#f7df6b55,transparent 40%),radial-gradient(circle at 90% 90%,#f6c6dd66,transparent 40%),#f6f1e7;display:flex;align-items:center;justify-content:center;z-index:20;padding:18px}
+.loginbox{background:#fffdf8;border:1px solid #eadfc9;border-radius:28px;padding:30px;max-width:420px;width:100%;box-shadow:0 24px 70px #0002}
+.logo{font-size:38px;font-weight:900;letter-spacing:-1px}.logo span{color:#e56aa0}
+.btn{display:block;width:100%;text-align:center;background:#111;color:#fff;font-weight:800;padding:14px;border:0;border-radius:99px;text-decoration:none;margin-top:10px;font-size:16px}
+.btn.green{background:#25d366;color:#062b16}.btn.soft{background:#f6e3d3;color:#171717}
+main{max-width:1180px;margin:auto;padding:16px}
+.shell{background:#fffdf8;border:1px solid #e8ddcb;border-radius:30px;overflow:hidden;display:grid;grid-template-columns:220px 1fr;min-height:760px;box-shadow:0 20px 60px #0001}
+.side{background:#111;color:#fff;padding:26px 22px;border-radius:0 28px 28px 0}
+.side .logo{font-size:30px;margin-bottom:8px}.side .neg{color:#bbb;font-size:14px;margin-bottom:30px;word-break:break-word}
+.nav{line-height:2.7;color:#cfcfcf;font-size:15px}.nav b{color:#fff;background:#ffffff1a;display:block;border-radius:12px;padding:0 10px;margin-left:-10px}
+.content{padding:28px}h1{font-size:36px;margin:2px 0 4px;letter-spacing:-.5px}.sub{color:#7a7267;margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.card{border-radius:24px;padding:20px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between}
+.y{background:#f7df6b}.p{background:#f6c6dd}.g{background:#b9d99a}.b{background:#bcd7f5}
+.num{font-size:38px;font-weight:900;line-height:1}.card small{color:#333a;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:14px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.panel{background:#fff;border:1px solid #efe2cc;border-radius:24px;padding:20px}
+.panel h3{margin:0 0 6px;font-size:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border-radius:18px;margin:10px 0 6px;background:#fdf0f6;border:1px solid #f8d7e6}
+.row.late{background:#ffe9e4;border-color:#ffc9bb}.row.today{background:#fff4c9;border-color:#f2df8a}
+.tag{background:#111;color:#fff;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.actions{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:14px}
+.actions .btn{margin-top:0;padding:11px}.actions button{border:0;border-radius:99px;padding:11px 16px;font-weight:700}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:14px}
+.cal span{padding:9px 0;border-radius:11px;background:#fbf6ea}.cal .on{background:#111;color:#fff;font-weight:800}.cal .due{background:#f6c6dd;font-weight:800}
+.bars{display:flex;align-items:end;gap:9px;height:104px;margin-top:12px}
+.bars i{flex:1;background:linear-gradient(#f2a8c8,#e56aa0);border-radius:9px 9px 3px 3px;min-height:8px}
+.week{display:flex;gap:9px}.week small{flex:1;text-align:center}
+.search{margin-bottom:4px}.empty{padding:22px;text-align:center;color:#7a7267;background:#fbf6ea;border-radius:18px}
+.top{display:flex;justify-content:space-between;align-items:start;gap:12px}.out{width:auto;padding:10px 18px;margin:0}
+@media(max-width:820px){main{padding:8px}.shell{grid-template-columns:1fr;border-radius:24px}.side{display:none}.content{padding:18px}h1{font-size:30px}.cards{grid-template-columns:1fr 1fr}.grid,.grid2{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="login" id="loginScreen"><div class="loginbox">
+<div class="logo">retorna<span>.</span></div>
+<p><strong>Bem-vinda de volta</strong><br><small>Sistema universal de retorno de clientes. Entre para ver só os seus clientes.</small></p>
+<label>Seu nome</label><input id="lgNome" placeholder="Ex.: Jéssica" autocomplete="name">
+<label>Nome do seu negócio</label><input id="lgNeg" placeholder="Ex.: Enigma Nails">
+<label>E-mail</label><input id="lgEmail" type="email" placeholder="seu@email.com" autocomplete="email">
+<label>Senha</label><input id="lgSenha" type="password" placeholder="Sua senha" autocomplete="current-password">
+<button class="btn" onclick="entrar()">Entrar</button>
+<small>Exemplo demonstrativo: a sessão e os dados ficam salvos neste aparelho, separados por e-mail.</small>
+</div></div>
 
-.login{position:fixed;inset:0;background:#f6f1e7;display:flex;align-items:center;justify-content:center;z-index:9;padding:18px}.loginbox{background:#fffdf8;border-radius:28px;padding:28px;max-width:400px;width:100%;box-shadow:0 20px 60px #0002}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.cal span{padding:8px;border-radius:10px;background:#fbf6ea}.cal .on{background:#111;color:#fff}.bars{display:flex;align-items:end;gap:8px;height:90px}.bars i{flex:1;background:#f2b8d0;border-radius:8px 8px 0 0}
-</style></head><body><div class="login" id="login"><div class="loginbox"><div style="font-size:34px;font-weight:800">retorna.</div><p>Sistema universal de retorno de clientes.</p><input id="lgNome" placeholder="Seu nome"><input id="lgNeg" placeholder="Nome do seu negócio"><input placeholder="E-mail"><input type="password" placeholder="Senha"><button onclick="entrar()">Entrar</button><small>Exemplo demonstrativo, sem senha real.</small></div></div><main><div class="shell">
-<aside class="side"><div class="logo">retorna.</div><div class="nav"><b>Dashboard</b><br>Agenda<br>Clientes<br>Retornos<br>Mensagens<br>Relatórios<br>Configurações</div></aside>
-<section class="content"><small>SISTEMA UNIVERSAL DE RETORNO</small><h1>Bom dia 👋</h1><p class="sub">Veja quem está prestes a vencer e chame no prazo certo, sem esquecer ninguém.</p>
-<div class="cards"><div class="card y"><div class="num" id="total">0</div>clientes</div><div class="card p"><div class="num" id="vencendo">0</div>vencendo em até 3 dias</div><div class="card g"><div class="num" id="hoje">0</div>para chamar hoje</div><div class="card b"><div class="num">R$ 480</div>retorno previsto</div></div>
-<div class="grid2"><div class="panel"><strong>Adicionar cliente</strong><input id="nome" placeholder="Nome da cliente"><input id="fone" placeholder="WhatsApp com DDD" inputmode="tel"><label><small>Dia do atendimento</small><input id="data" type="date"></label><label><small>Retorno em quantos dias?</small><select id="prazo"><option>15</option><option selected>21</option><option>30</option></select></label><button onclick="adicionar()">Adicionar cliente</button></div>
-<div class="panel"><strong>Clientes por ordem de vencimento</strong><p><small>Cada cliente com os dias que faltam e a mensagem pronta.</small></p><div id="lista"></div></div></div>
-<div class="grid2"><div class="panel"><strong>Calendário</strong><div class="cal" id="cal"></div></div><div class="panel"><strong>Retornos da semana</strong><div class="bars"><i style="height:35%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:65%"></i><i style="height:95%"></i><i style="height:50%"></i></div><small>Seg a Dom</small></div></div><div class="panel"><strong>Caixa de mensagens e bloco de notas</strong><p><small>Personalize a mensagem pronta e anote o que precisar lembrar.</small></p><label><small>Mensagem de retorno</small><input id="msgRetorno" value="Oi, {nome}, tudo bem? Passando para lembrar que sua manutenção está chegando no prazo. Quer que eu reserve um horário para você?"></label><label><small>Mensagem de confirmação</small><input id="msgConfirma" value="Oi, {nome}, tudo bem? Passando para confirmar seu horário marcado. Pode confirmar para mim?"></label><label><small>Bloco de notas</small><input id="notas" placeholder="Anote aqui: cliente pediu sábado, confirmar retorno..."></label><button onclick="salvarNotas()">Salvar mensagens e notas</button></div><button onclick="localStorage.removeItem('retornaLogin');location.reload()" style="background:#eee;color:#111">Sair</button><small>Exemplo demonstrativo. Clientes de exemplo, botões encaminham para Adrian.</small>
-</section></div></main><script>
-function salvar(){localStorage.setItem('clientesRetorna',JSON.stringify(clientes))}
-let clientes=JSON.parse(localStorage.getItem('clientesRetorna')||'null');
-if(!clientes){let h=new Date();let d=n=>{let x=new Date(h);x.setDate(x.getDate()-n);return x.toISOString().slice(0,10)};clientes=[{nome:'Ana Paula',fone:'41999990001',data:d(20),prazo:21},{nome:'Juliana Costa',fone:'41999990002',data:d(24),prazo:21},{nome:'Mariana Silva',fone:'41999990003',data:d(18),prazo:21},{nome:'Camila R.',fone:'41999990004',data:d(5),prazo:21}];salvar()}
-function dias(c){let v=new Date(c.data+'T12:00');v.setDate(v.getDate()+Number(c.prazo));let h=new Date();h.setHours(12,0,0,0);return Math.round((v-h)/86400000)}
-function adicionar(){let n=nome.value.trim(),f=fone.value.replace(/\D/g,''),d=data.value;if(!n||!f||!d){alert('Preencha nome, WhatsApp e dia.');return}clientes.push({nome:n,fone:f,data:d,prazo:prazo.value});salvar();nome.value=fone.value=data.value='';render()}
-function remover(i){clientes.splice(i,1);salvar();render()}
-function render(){clientes.sort((a,b)=>dias(a)-dias(b));total.textContent=clientes.length;vencendo.textContent=clientes.filter(c=>dias(c)<=3).length;hoje.textContent=clientes.filter(c=>dias(c)<=1).length;
-lista.innerHTML=clientes.map((c,i)=>{let d=dias(c),t=d<0?'venceu há '+(-d)+' dias':d===0?'vence hoje':d===1?'vence amanhã':'vence em '+d+' dias';let msg=encodeURIComponent('Oi, Adrian, tudo bem? Vi o sistema e quero saber como funciona para mim.');return '<div class="row"><span><strong>'+c.nome+'</strong><br><small>'+t+'</small></span><span class="tag">'+t+'</span></div><a class="btn" href="https://wa.me/5541995681137?text='+msg+'">Enviar mensagem</a><button onclick="remover('+i+')" style="background:#f6e3d3;color:#171717">Remover</button>'}).join('')}
+<main><div class="shell">
+<aside class="side"><div class="logo">retorna<span>.</span></div><div class="neg" id="sideNeg">Seu negócio</div>
+<div class="nav"><b>Dashboard</b>Agenda<br>Clientes<br>Retornos<br>Mensagens<br>Relatórios<br>Configurações</div></aside>
 
-function entrar(){localStorage.setItem('retornaLogin',lgNome.value||'Adrian');login.style.display='none'}
-if(localStorage.getItem('retornaLogin'))login.style.display='none';
-cal.innerHTML=Array.from({length:31},(_,i)=>'<span class="'+(i+1===new Date().getDate()?'on':'')+'">'+(i+1)+'</span>').join('');
+<section class="content">
+<div class="top"><div><small>SISTEMA UNIVERSAL DE RETORNO</small><h1 id="ola">Bom dia 👋</h1><p class="sub">Veja quem está prestes a vencer e chame no prazo certo, sem esquecer ninguém.</p></div>
+<button class="btn soft out" onclick="sair()">Sair</button></div>
 
-function salvarNotas(){localStorage.setItem('retornaMsgs',JSON.stringify({r:msgRetorno.value,c:msgConfirma.value,n:notas.value}));alert('Salvo.')}
-try{let m=JSON.parse(localStorage.getItem('retornaMsgs')||'null');if(m){msgRetorno.value=m.r;msgConfirma.value=m.c;notas.value=m.n}}catch(e){}
-render();
+<div class="cards">
+<div class="card y"><div class="num" id="cTotal">0</div><small>clientes</small></div>
+<div class="card p"><div class="num" id="cVencendo">0</div><small>vencendo em até 3 dias</small></div>
+<div class="card g"><div class="num" id="cHoje">0</div><small>para chamar hoje</small></div>
+<div class="card b"><div class="num" id="cValor">R$ 0</div><small>retorno previsto</small></div>
+</div>
+
+<div class="grid">
+<div class="panel"><h3>Adicionar cliente</h3><small>Nome, WhatsApp, dia do atendimento e prazo de retorno.</small>
+<label>Nome da cliente</label><input id="nome" placeholder="Nome">
+<label>WhatsApp com DDD</label><input id="fone" placeholder="41999990000" inputmode="tel">
+<label>Dia do atendimento</label><input id="data" type="date">
+<label>Retorno em quantos dias?</label><select id="prazo"><option value="15">15 dias</option><option value="21" selected>21 dias</option><option value="30">30 dias</option></select>
+<label>Valor do retorno (R$)</label><input id="valor" type="number" min="0" step="1" value="120">
+<button class="btn" onclick="adicionar()">Adicionar cliente</button></div>
+
+<div class="panel"><h3>Clientes por ordem de vencimento</h3><small>Cada cliente com os dias que faltam e a mensagem pronta.</small>
+<input class="search" id="busca" placeholder="🔎 Buscar cliente pelo nome" oninput="render()">
+<div id="lista"></div></div>
+</div>
+
+<div class="grid2">
+<div class="panel"><h3>Calendário</h3><small id="calMes"></small><div class="cal" id="cal"></div><small>● hoje &nbsp; <span style="color:#e56aa0">●</span> retorno vencendo</small></div>
+<div class="panel"><h3>Retornos da semana</h3><small>Clientes vencendo por dia da semana</small><div class="bars" id="bars"></div><div class="week"><small>Seg</small><small>Ter</small><small>Qua</small><small>Qui</small><small>Sex</small><small>Sáb</small><small>Dom</small></div></div>
+</div>
+
+<div class="panel" style="margin-top:14px"><h3>Caixa de mensagens e bloco de notas</h3>
+<small>Personalize as mensagens prontas. Use <strong>{nome}</strong> para entrar o nome da cliente automaticamente.</small>
+<label>Mensagem de retorno</label><textarea id="msgRetorno" rows="2"></textarea>
+<label>Mensagem de confirmação de horário</label><textarea id="msgConfirma" rows="2"></textarea>
+<label>Bloco de notas</label><textarea id="notas" rows="3" placeholder="Anote aqui: cliente pediu sábado, confirmar retorno..."></textarea>
+<button class="btn" onclick="salvarCaixa()">Salvar mensagens e notas</button></div>
+
+<p><small>Retorna — exemplo demonstrativo. Botões de mensagem encaminham para Adrian no exemplo; no sistema da cliente, vão para o WhatsApp de cada cliente.</small></p>
+</section></div></main>
+
+<script>
+const $=id=>document.getElementById(id);
+const PADRAO={retorno:"Oi, {nome}, tudo bem? Passando para lembrar que sua manutenção está chegando no prazo. Quer que eu reserve um horário para você?",
+confirma:"Oi, {nome}, tudo bem? Passando para confirmar seu horário marcado. Pode confirmar para mim?",notas:""};
+let usuario=null,clientes=[],caixa={...PADRAO};
+function chave(suf){return "retorna:"+usuario.email+":"+suf}
+function salvar(){localStorage.setItem(chave("clientes"),JSON.stringify(clientes));localStorage.setItem(chave("caixa"),JSON.stringify(caixa))}
+function diasAtras(n){let d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)}
+function exemplos(){return[
+ {nome:"Juliana Costa",fone:"41999990002",data:diasAtras(24),prazo:21,valor:120},
+ {nome:"Ana Paula",fone:"41999990001",data:diasAtras(20),prazo:21,valor:120},
+ {nome:"Mariana Silva",fone:"41999990003",data:diasAtras(18),prazo:21,valor:140},
+ {nome:"Camila R.",fone:"41999990004",data:diasAtras(5),prazo:21,valor:100}]}
+function vencimento(c){let v=new Date(c.data+"T12:00:00");v.setDate(v.getDate()+Number(c.prazo));return v}
+function dias(c){let h=new Date();h.setHours(12,0,0,0);return Math.round((vencimento(c)-h)/86400000)}
+function textoDias(d){return d<0?"venceu há "+(-d)+(d===-1?" dia":" dias"):d===0?"vence hoje":d===1?"vence amanhã":"vence em "+d+" dias"}
+function entrar(){
+ let email=$("lgEmail").value.trim().toLowerCase(),nome=$("lgNome").value.trim(),neg=$("lgNeg").value.trim();
+ if(!email||!$("lgSenha").value){alert("Preencha e-mail e senha para entrar.");return}
+ usuario={nome:nome||"Adrian",negocio:neg||"Seu negócio",email};
+ localStorage.setItem("retorna:sessao",JSON.stringify(usuario));abrir();
+}
+function sair(){localStorage.removeItem("retorna:sessao");location.reload()}
+function abrir(){
+ $("loginScreen").style.display="none";
+ $("ola").textContent="Bom dia, "+usuario.nome.split(" ")[0]+" 👋";
+ $("sideNeg").textContent=usuario.negocio;
+ let salvo=localStorage.getItem(chave("clientes"));
+ clientes=salvo?JSON.parse(salvo):exemplos();
+ let cx=localStorage.getItem(chave("caixa"));caixa=cx?JSON.parse(cx):{...PADRAO};
+ $("msgRetorno").value=caixa.retorno;$("msgConfirma").value=caixa.confirma;$("notas").value=caixa.notas;
+ salvar();render();
+}
+function adicionar(){
+ let n=$("nome").value.trim(),f=$("fone").value.replace(/\D/g,""),d=$("data").value;
+ if(!n||!f||!d){alert("Preencha nome, WhatsApp e dia do atendimento.");return}
+ clientes.push({nome:n,fone:f,data:d,prazo:Number($("prazo").value),valor:Number($("valor").value)||0});
+ salvar();$("nome").value=$("fone").value=$("data").value="";render();
+}
+function remover(i){if(confirm("Remover esta cliente?")){clientes.splice(i,1);salvar();render()}}
+function salvarCaixa(){caixa={retorno:$("msgRetorno").value,confirma:$("msgConfirma").value,notas:$("notas").value};salvar();alert("Mensagens e notas salvas.");render()}
+function linkMsg(c,tipo){
+ let tpl=(tipo==="confirma"?caixa.confirma:caixa.retorno).replaceAll("{nome}",c.nome.split(" ")[0]);
+ return "https://wa.me/5541995681137?text="+encodeURIComponent(tpl);
+}
+function calendario(){
+ let h=new Date(),ano=h.getFullYear(),mes=h.getMonth();
+ $("calMes").textContent=h.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+ let total=new Date(ano,mes+1,0).getDate(),due=new Set();
+ clientes.forEach(c=>{let v=vencimento(c);if(v.getFullYear()===ano&&v.getMonth()===mes)due.add(v.getDate())});
+ let html=["S","T","Q","Q","S","S","D"].map(d=>"<span><strong>"+d+"</strong></span>").join("");
+ let inicio=(new Date(ano,mes,1).getDay()+6)%7;
+ for(let i=0;i<inicio;i++)html+="<span></span>";
+ for(let d=1;d<=total;d++)html+='<span class="'+(d===h.getDate()?"on":due.has(d)?"due":"")+'">'+d+"</span>";
+ $("cal").innerHTML=html;
+}
+function grafico(){
+ let cont=[0,0,0,0,0,0,0];
+ clientes.forEach(c=>{let d=dias(c);if(d>=-7&&d<=30)cont[(vencimento(c).getDay()+6)%7]++});
+ let max=Math.max(1,...cont);
+ $("bars").innerHTML=cont.map(n=>'<i style="height:'+Math.max(8,n/max*100)+'%"></i>').join("");
+}
+function render(){
+ clientes.sort((a,b)=>dias(a)-dias(b));
+ $("cTotal").textContent=clientes.length;
+ $("cVencendo").textContent=clientes.filter(c=>dias(c)<=3).length;
+ $("cHoje").textContent=clientes.filter(c=>dias(c)<=1).length;
+ $("cValor").textContent="R$ "+clientes.filter(c=>dias(c)<=7).reduce((s,c)=>s+(Number(c.valor)||0),0);
+ let q=($("busca").value||"").toLowerCase();
+ let vis=clientes.map((c,i)=>({c,i})).filter(x=>x.c.nome.toLowerCase().includes(q));
+ $("lista").innerHTML=vis.length?vis.map(({c,i})=>{
+  let d=dias(c),cls=d<0?"late":d<=1?"today":"";
+  return '<div class="row '+cls+'"><span><strong>'+c.nome+'</strong><br><small>'+textoDias(d)+' • '+vencimento(c).toLocaleDateString("pt-BR")+'</small></span><span class="tag">'+textoDias(d)+'</span></div>'
+  +'<div class="actions"><a class="btn green" target="_blank" href="'+linkMsg(c,"retorno")+'">Enviar mensagem</a>'
+  +'<button style="background:#f6e3d3" onclick="remover('+i+')">Remover</button></div>'
+  +'<div class="actions"><a class="btn soft" target="_blank" href="'+linkMsg(c,"confirma")+'">Confirmar horário</a><span></span></div>';
+ }).join(""):'<div class="empty">Nenhuma cliente encontrada.<br>Adicione a primeira no formulário.</div>';
+ calendario();grafico();
+}
+let sessao=localStorage.getItem("retorna:sessao");
+if(sessao){usuario=JSON.parse(sessao);abrir()}
 </script></body></html>
